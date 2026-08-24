@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QR Code Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        input {
+            width: 300px;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+
+        #qrCode {
+            margin-top: 30px;
+        }
+
+        #message {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>QR Code Generator</h1>
+
+    <input
+        type="text"
+        id="qrInput"
+        placeholder="Enter text here"
+    >
+
+    <button onclick="generateQR()">
+        Generate QR
+    </button>
+
+    <p id="message"></p>
+
+    <div id="qrCode"></div>
+
+
+    <script>
+
+        function generateQR() {
+
+            const text = document.getElementById("qrInput").value;
+
+            const qrCode = document.getElementById("qrCode");
+
+            const message = document.getElementById("message");
+
+
+            if (text.trim() === "") {
+
+                message.textContent = "Please enter some text.";
+
+                return;
+            }
+
+
+            const qrUrl =
+                "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="
+                + encodeURIComponent(text);
+
+
+            qrCode.innerHTML =
+                '<img src="' + qrUrl + '" alt="QR Code">';
+
+
+            message.textContent = "QR Code generated!";
+        }
+
+    </script>
+
+</body>
+</html>
